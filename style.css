@@ -1,0 +1,36 @@
+body{
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.sidebar{
+    background-color: #1e293b;
+    min-height: 100vh;
+    color: white;
+}
+
+.sidebar .btn{
+    color: #cbd5e1;
+    text-align: left;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.sidebar .btn:hover,
+.sidebar .btn.active{
+    background-color: #2563eb;
+    color: white;
+}
+
+.header-banner{
+    background: linear-gradient(135deg, #1d4ed8, #06b6d4);
+    color: white;
+    border-radius: 20px;
+}
+
+.card-custom{
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}

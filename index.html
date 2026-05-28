@@ -1,211 +1,278 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hệ Thống Quản Lý Ngân Hàng</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icon -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-
-    <!-- CSS riêng -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Thống Quản Lý Ngân Hàng</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
-
 <body>
-<div class="container-fluid">
-    <div class="row">
+  <div class="container">
 
-        <!-- Sidebar -->
-        <div class="col-md-2 sidebar p-4">
-            <h3 class="fw-bold mb-4">
-                <i class="bi bi-list"></i> MENU
-            </h3>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2><i class="fa fa-bars"></i> MENU</h2>
 
-            <div class="d-grid gap-2">
+      <button class="menu-btn active" onclick="showSection('khachhang')">
+        <i class="fa fa-users"></i> Quản lý khách hàng
+      </button>
 
-                <button class="btn active text-start font-medium">
-                    <i class="bi bi-people-fill me-2"></i>
-                    Quản lý khách hàng
-                </button>
+      <button class="menu-btn" onclick="showSection('chinhanh')">
+        <i class="fa fa-building"></i> Quản lý chi nhánh
+      </button>
 
-                <button class="btn btn-dark text-start font-medium">
-                    <i class="bi bi-wallet2 me-2"></i>
-                    Quản lý tài khoản
-                </button>
+      <button class="menu-btn" onclick="showSection('taikhoan')">
+        <i class="fa fa-wallet"></i> Quản lý tài khoản
+      </button>
 
-                <button class="btn btn-dark text-start font-medium">
-                    <i class="bi bi-currency-exchange me-2"></i>
-                    Quản lý giao dịch
-                </button>
-                <button class="btn btn-dark text-start font-medium">
-                    <i class="bi bi-person-badge-fill me-2"></i>
-                    Quản lý nhân viên
-                </button>
+      <button class="menu-btn" onclick="showSection('giaodich')">
+        <i class="fa fa-money-bill-transfer"></i> Quản lý giao dịch
+      </button>
 
-                <button class="btn btn-dark text-start font-medium">
-                    <i class="bi bi-graph-up-arrow me-2"></i>
-                    Thống kê báo cáo
-                </button>
+      <button class="menu-btn" onclick="showSection('nhanvien')">
+        <i class="fa fa-user-tie"></i> Quản lý nhân viên
+      </button>
 
-            </div>
+      <button class="menu-btn" onclick="showSection('thenh')">
+        <i class="fa fa-credit-card"></i> Thẻ ngân hàng
+      </button>
+
+      <button class="menu-btn" onclick="showSection('loaigd')">
+        <i class="fa fa-layer-group"></i> Loại giao dịch
+      </button>
+
+      <button class="menu-btn" onclick="showSection('loaithe')">
+        <i class="fa fa-id-card"></i> Loại thẻ
+      </button>
+
+      <button class="menu-btn" onclick="showSection('tietkiem')">
+        <i class="fa fa-piggy-bank"></i> Tiền gửi tiết kiệm
+      </button>
+
+      <button class="menu-btn" onclick="showSection('loan')">
+        <i class="fa fa-hand-holding-dollar"></i> Khoản vay
+      </button>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <div class="header">
+        <div>
+          <h1>HỆ THỐNG QUẢN LÝ NGÂN HÀNG</h1>
+          <p>Giao diện quản lý cơ sở dữ liệu ngân hàng</p>
+        </div>
+        <div class="admin-box">
+          <h3>Xin chào Admin</h3>
+          <p>Quản trị hệ thống</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="card blue">
+          <h3>Tổng khách hàng</h3>
+          <p id="totalKH">0</p>
         </div>
 
-        <!-- Nội dung -->
-        <div class="col-md-10 p-4">
-
-            <div class="header-banner p-4 mb-4 d-flex justify-content-between align-items-center shadow">
-
-                <div>
-                    <h1 class="fw-bold m-0">
-                        HỆ THỐNG QUẢN LÝ NGÂN HÀNG
-                    </h1>
-
-                    <p class="m-0 mt-1 opacity-75">
-                        Giao diện quản lý cơ sở dữ liệu ngân hàng
-                    </p>
-                </div>
-
-                <div class="text-end">
-                    <p class="fw-bold m-0">
-                        <i class="bi bi-person-circle"></i>
-                        Xin chào Admin
-                    </p>
-
-                    <small class="opacity-75">
-                        Quản trị hệ thống
-                    </small>
-                </div>
-
-            </div>
-
-            <!-- Card thống kê -->
-            <div class="row g-3 mb-4">
-
-                <div class="col-md-3">
-                    <div class="p-3 bg-primary bg-opacity-10 text-primary card-custom">
-                        <h6 class="fw-bold">Tổng khách hàng</h6>
-                        <h2 class="fw-bold m-0">15</h2>
-                    </div>
-                </div>
-
-                <div class="col-md-3">
-                    <div class="p-3 bg-success bg-opacity-10 text-success card-custom">
-                        <h6 class="fw-bold">Tổng tài khoản</h6>
-                        <h2 class="fw-bold m-0">15</h2>
-                    </div>
-                </div>
-
-            </div>
-<div class="card card-custom p-4 mb-4 border">
-    <h3 class="fw-bold mb-4">Quản lý khách hàng</h3>
-    <!-- Form -->
-    <div class="row g-3 mb-4">
-
-        <div class="col-md-6">
-            <input type="text" id="maKH"
-            class="form-control p-3 rounded-3"
-            placeholder="Mã khách hàng">
+        <div class="card green">
+          <h3>Tổng tài khoản</h3>
+          <p id="totalTK">0</p>
         </div>
 
-        <div class="col-md-6">
-            <input type="text" id="hoTen"
-            class="form-control p-3 rounded-3"
-            placeholder="Họ và tên">
+        <div class="card yellow">
+          <h3>Giao dịch hôm nay</h3>
+          <p id="totalGD">0</p>
         </div>
 
-        <div class="col-md-6">
-            <input type="text" id="sdt"
-            class="form-control p-3 rounded-3"
-            placeholder="Số điện thoại">
+        <div class="card pink">
+          <h3>Tổng số dư</h3>
+          <p id="tongSoDu">0 VNĐ</p>
         </div>
+      </div>
 
-        <div class="col-md-6">
-            <input type="text" id="cccd"
-            class="form-control p-3 rounded-3"
-            placeholder="CCCD">
-        </div>
+      <!-- SECTION KHÁCH HÀNG -->
+      <section id="khachhang" class="section active-section">
+        <div class="section-box">
+          <h2>Quản lý khách hàng</h2>
 
-    </div>
+          <div class="form-grid">
+            <input type="text" id="MaKH" placeholder="Mã khách hàng">
+            <input type="text" id="HoTen" placeholder="Họ tên">
+            <input type="date" id="NSinh">
+            <input type="text" id="SDT" placeholder="Số điện thoại">
+            <input type="text" id="CCCD" placeholder="CCCD">
+            <input type="text" id="DChi" placeholder="Địa chỉ">
+            <input type="email" id="Email" placeholder="Email">
+          </div>
 
-    <!-- Buttons -->
-    <div class="d-flex gap-2 mb-4">
+          <div class="btn-group">
+            <button class="btn add" onclick="addCustomer()">Thêm</button>
+            <button class="btn delete" onclick="deleteSelected('customerTable')">Xóa</button>
+          </div>
 
-        <button class="btn btn-primary px-4"
-        onclick="themKhachHang()">
-            Thêm
-        </button>
-
-        <button class="btn btn-warning px-4"
-        onclick="suaKhachHang()">
-            Sửa
-        </button>
-
-        <button class="btn btn-danger px-4"
-        onclick="xoaKhachHang()">
-            Xóa
-        </button>
-
-        <button class="btn btn-success px-4"
-        onclick="timKiemKhachHang()">
-            Tìm kiếm
-        </button>
-
-    </div>
-
-    <!-- Table -->
-    <div class="table-responsive">
-
-        <table class="table table-hover align-middle">
-
-            <thead class="table-light">
-
-                <tr>
-                    <th>Mã KH</th>
-                    <th>Họ tên</th>
-                    <th>SDT</th>
-                    <th>CCCD</th>
-                    <th>Số dư</th>
-                </tr>
-
+          <table>
+            <thead>
+              <tr>
+                <th>Chọn</th>
+                <th>Mã KH</th>
+                <th>Họ tên</th>
+                <th>Ngày sinh</th>
+                <th>SĐT</th>
+                <th>CCCD</th>
+                <th>Địa chỉ</th>
+                <th>Email</th>
+              </tr>
             </thead>
+            <tbody id="customerTable"></tbody>
+          </table>
+        </div>
+      </section>
 
-            <tbody id="customerTable">
-                <tr>
-                    <td>KH001</td>
-                    <td>Nguyễn Văn An</td>
-                    <td>0901111222</td>
-                    <td>001090123456</td>
-                    <td class="text-success fw-bold">5,000,000 VNĐ</td>
-                </tr>
+      <!-- SECTION CHI NHÁNH -->
+      <section id="chinhanh" class="section">
+        <div class="section-box">
+          <h2>Thông tin chi nhánh</h2>
 
-                <tr>
-                    <td>KH002</td>
-                    <td>Trần Thị Bình</td>
-                    <td>0902222333</td>
-                    <td>001092234567</td>
-                    <td class="text-success fw-bold">12,000,000 VNĐ</td>
-                </tr>
+          <div class="form-grid">
+            <input type="text" id="MaCN" placeholder="Mã chi nhánh">
+            <input type="text" id="TenCN" placeholder="Tên chi nhánh">
+            <input type="text" id="DChiCN" placeholder="Địa chỉ">
+            <input type="text" id="Hline" placeholder="Hotline">
+          </div>
 
-                <tr>
-                    <td>KH003</td>
-                    <td>Lê Hoàng Cường</td>
-                    <td>0903333444</td>
-                    <td>001085345678</td>
-                    <td class="text-success fw-bold">100,000,000 VNĐ</td>
-                </tr>
+          <div class="btn-group">
+            <button class="btn add" onclick="addBranch()">Thêm</button>
+            <button class="btn delete" onclick="deleteSelected('branchTable')">Xóa</button>
+          </div>
 
-            </tbody>
+          <table>
+            <thead>
+              <tr>
+                <th>Chọn</th>
+                <th>Mã CN</th>
+                <th>Tên CN</th>
+                <th>Địa chỉ</th>
+                <th>Hotline</th>
+              </tr>
+            </thead>
+            <tbody id="branchTable"></tbody>
+          </table>
+        </div>
+      </section>
 
-        </table>
+      <!-- SECTION TÀI KHOẢN -->
+      <section id="taikhoan" class="section">
+        <div class="section-box">
+          <h2>Thông tin tài khoản</h2>
 
-        </div>          
+          <div class="form-grid">
+            <input type="text" id="STK" placeholder="Số tài khoản">
+            <input type="text" id="LoaiTK" placeholder="Loại tài khoản">
+            <input type="number" id="SD" placeholder="Số dư">
+            <input type="date" id="NMTK">
+            <input type="text" id="TK_MaKH" placeholder="Mã khách hàng">
+            <input type="text" id="TK_MaCN" placeholder="Mã chi nhánh">
+          </div>
 
-    </div>
-</div>
-<script src="script.js"></script>
+          <div class="btn-group">
+            <button class="btn add" onclick="addAccount()">Thêm</button>
+            <button class="btn delete" onclick="deleteSelected('accountTable')">Xóa</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Chọn</th>
+                <th>STK</th>
+                <th>Loại TK</th>
+                <th>Số dư</th>
+                <th>Ngày mở</th>
+                <th>Mã KH</th>
+                <th>Mã CN</th>
+              </tr>
+            </thead>
+            <tbody id="accountTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- GIAO DỊCH -->
+      <section id="giaodich" class="section">
+        <div class="section-box">
+          <h2>Thông tin giao dịch</h2>
+
+          <div class="form-grid">
+            <input type="text" id="MaGD" placeholder="Mã GD">
+            <input type="datetime-local" id="TGian">
+            <input type="text" id="LoaiGD" placeholder="Loại GD">
+            <input type="text" id="SoTK" placeholder="Số TK">
+            <input type="number" id="SoTien" placeholder="Số tiền">
+            <input type="number" id="SoDuGD" placeholder="Số dư trước GD">
+            <input type="text" id="StaffID" placeholder="Mã nhân viên">
+          </div>
+
+          <div class="btn-group">
+            <button class="btn add" onclick="addTransaction()">Thêm</button>
+            <button class="btn delete" onclick="deleteSelected('transactionTable')">Xóa</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Chọn</th>
+                <th>Mã GD</th>
+                <th>Thời gian</th>
+                <th>Loại GD</th>
+                <th>Số TK</th>
+                <th>Số tiền</th>
+                <th>Số dư</th>
+                <th>StaffID</th>
+              </tr>
+            </thead>
+            <tbody id="transactionTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NHÂN VIÊN -->
+      <section id="nhanvien" class="section">
+        <div class="section-box">
+          <h2>Thông tin nhân viên</h2>
+
+          <div class="form-grid">
+            <input type="text" id="MaNV" placeholder="Mã nhân viên">
+            <input type="text" id="NV_HoTen" placeholder="Họ tên">
+            <input type="text" id="ChucVu" placeholder="Chức vụ">
+            <input type="text" id="SDThoai" placeholder="SĐT">
+            <input type="text" id="NV_MaCN" placeholder="Mã CN">
+          </div>
+
+          <div class="btn-group">
+            <button class="btn add" onclick="addEmployee()">Thêm</button>
+            <button class="btn delete" onclick="deleteSelected('employeeTable')">Xóa</button>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Chọn</th>
+                <th>Mã NV</th>
+                <th>Họ tên</th>
+                <th>Chức vụ</th>
+                <th>SĐT</th>
+                <th>Mã CN</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

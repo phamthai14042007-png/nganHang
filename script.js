@@ -252,7 +252,49 @@ function updateStats() {
   document.getElementById('tongSoDu').innerText =
     total.toLocaleString() + ' VNĐ';
 }
+// ================= THẺ NGÂN HÀNG =================
 
+let cards = JSON.parse(localStorage.getItem('cards')) || [];
+
+function addCard() {
+  alert("Đã thêm thẻ ngân hàng!");
+}
+
+// ================= LOẠI GIAO DỊCH =================
+
+let typeTransactions =
+  JSON.parse(localStorage.getItem('typeTransactions')) || [];
+
+function addLoaiGD() {
+  alert("Đã thêm loại giao dịch!");
+}
+
+// ================= LOẠI THẺ =================
+
+let cardTypes =
+  JSON.parse(localStorage.getItem('cardTypes')) || [];
+
+function addLoaiThe() {
+  alert("Đã thêm loại thẻ!");
+}
+
+// ================= TIẾT KIỆM =================
+
+let savings =
+  JSON.parse(localStorage.getItem('savings')) || [];
+
+function addSaving() {
+  alert("Đã thêm khoản tiết kiệm!");
+}
+
+// ================= KHOẢN VAY =================
+
+let loans =
+  JSON.parse(localStorage.getItem('loans')) || [];
+
+function addLoan() {
+  alert("Đã thêm khoản vay!");
+}
 // ================= INIT =================
 
 renderCustomers();

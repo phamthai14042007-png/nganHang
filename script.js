@@ -116,6 +116,13 @@ function addAccount() {
   renderAccounts();
 
   updateStats();
+  document.getElementById('MaKH').value = '';
+  document.getElementById('HoTen').value = '';
+  document.getElementById('NSinh').value = '';
+  document.getElementById('SDT').value = '';
+  document.getElementById('CCCD').value = '';
+  document.getElementById('DChi').value = '';
+  document.getElementById('Email').value = '';
 }
 
 function renderAccounts() {
@@ -221,19 +228,120 @@ function renderEmployees() {
 // ================= XÓA =================
 
 function deleteSelected(tableId) {
-  const table = document.getElementById(tableId);
 
-  const rows = table.querySelectorAll('tr');
+  // KHÁCH HÀNG
+  if (tableId === 'customerTable') {
 
-  rows.forEach(row => {
-    const checked = row.querySelector('input[type="checkbox"]');
+    const table = document.getElementById(tableId);
+    const rows = table.querySelectorAll('tr');
 
-    if (checked.checked) {
-      row.remove();
-    }
-  });
+    customers = customers.filter((c, index) => {
+      const checked = rows[index]
+        .querySelector('input[type="checkbox"]')
+        .checked;
+
+      return !checked;
+    });
+
+    localStorage.setItem(
+      'customers',
+      JSON.stringify(customers)
+    );
+
+    renderCustomers();
+    updateStats();
+  }
+
+  // CHI NHÁNH
+  else if (tableId === 'branchTable') {
+
+    const table = document.getElementById(tableId);
+    const rows = table.querySelectorAll('tr');
+
+    branches = branches.filter((b, index) => {
+      const checked = rows[index]
+        .querySelector('input[type="checkbox"]')
+        .checked;
+
+      return !checked;
+    });
+
+    localStorage.setItem(
+      'branches',
+      JSON.stringify(branches)
+    );
+
+    renderBranches();
+  }
+
+  // TÀI KHOẢN
+  else if (tableId === 'accountTable') {
+
+    const table = document.getElementById(tableId);
+    const rows = table.querySelectorAll('tr');
+
+    accounts = accounts.filter((a, index) => {
+      const checked = rows[index]
+        .querySelector('input[type="checkbox"]')
+        .checked;
+
+      return !checked;
+    });
+
+    localStorage.setItem(
+      'accounts',
+      JSON.stringify(accounts)
+    );
+
+    renderAccounts();
+    updateStats();
+  }
+
+  // GIAO DỊCH
+  else if (tableId === 'transactionTable') {
+
+    const table = document.getElementById(tableId);
+    const rows = table.querySelectorAll('tr');
+
+    transactions = transactions.filter((t, index) => {
+      const checked = rows[index]
+        .querySelector('input[type="checkbox"]')
+        .checked;
+
+      return !checked;
+    });
+
+    localStorage.setItem(
+      'transactions',
+      JSON.stringify(transactions)
+    );
+
+    renderTransactions();
+    updateStats();
+  }
+
+  // NHÂN VIÊN
+  else if (tableId === 'employeeTable') {
+
+    const table = document.getElementById(tableId);
+    const rows = table.querySelectorAll('tr');
+
+    employees = employees.filter((e, index) => {
+      const checked = rows[index]
+        .querySelector('input[type="checkbox"]')
+        .checked;
+
+      return !checked;
+    });
+
+    localStorage.setItem(
+      'employees',
+      JSON.stringify(employees)
+    );
+
+    renderEmployees();
+  }
 }
-
 // ================= THỐNG KÊ =================
 
 function updateStats() {

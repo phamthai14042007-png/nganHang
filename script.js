@@ -38,6 +38,13 @@ function addCustomer() {
 
   renderCustomers();
   updateStats();
+  document.getElementById('MaKH').value = '';
+  document.getElementById('HoTen').value = '';
+  document.getElementById('NSinh').value = '';
+  document.getElementById('SDT').value = '';
+  document.getElementById('CCCD').value = '';
+  document.getElementById('DChi').value = '';
+  document.getElementById('Email').value = '';
 }
 
 // ================= RENDER KHÁCH HÀNG =================
@@ -77,6 +84,10 @@ function addBranch() {
   localStorage.setItem('branches', JSON.stringify(branches));
 
   renderBranches();
+  document.getElementById('MaCN').value = '';
+  document.getElementById('TenCN').value = '';
+  document.getElementById('DChiCN').value = '';
+  document.getElementById('Hline').value = '';
 }
 
 function renderBranches() {
@@ -116,13 +127,14 @@ function addAccount() {
   renderAccounts();
 
   updateStats();
-  document.getElementById('MaKH').value = '';
-  document.getElementById('HoTen').value = '';
-  document.getElementById('NSinh').value = '';
-  document.getElementById('SDT').value = '';
-  document.getElementById('CCCD').value = '';
-  document.getElementById('DChi').value = '';
-  document.getElementById('Email').value = '';
+  clearInputs([
+    'STK',
+    'LoaiTK',
+    'SD',
+    'NMTK',
+    'TK_MaKH',
+    'TK_MaCN'
+  ]);
 }
 
 function renderAccounts() {
@@ -165,6 +177,15 @@ function addTransaction() {
   renderTransactions();
 
   updateStats();
+  clearInputs([
+    'MaGD',
+    'TGian',
+    'LoaiGD',
+    'SoTK',
+    'SoTien',
+    'SoDuGD',
+    'StaffID'
+  ]);
 }
 
 function renderTransactions() {
